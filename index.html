@@ -16,13 +16,20 @@
   <meta property="og:title" content="JCN Soluções — Tecnologia para gestão">
   <meta property="og:description" content="Soluções de tecnologia para pequenas empresas e escritórios.">
   <meta property="og:url" content="https://jcnsolucoes.com.br/">
-  <meta property="og:image" content="https://jcnsolucoes.com.br/assets/logo/jcn-icone-app.png">
+  <meta property="og:site_name" content="JCN Soluções">
+  <meta property="og:image" content="https://jcnsolucoes.com.br/assets/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="JCN Soluções — Tecnologia para gestão">
+  <meta name="twitter:card" content="summary_large_image">
 
   <link rel="preload" href="assets/fonts/Anklepants.otf" as="font" type="font/otf" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="assets/css/site.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -32,7 +39,10 @@
       <a class="topo__logo" href="#inicio" aria-label="JCN Soluções — início">
         <img src="assets/logo/jcn-compacta-escuro.svg" alt="JCN Soluções" width="378" height="60">
       </a>
-      <nav class="menu" aria-label="Menu principal">
+      <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="menu" id="menu-principal" aria-label="Menu principal">
         <ul>
           <li><a href="#servicos">O que eu faço</a></li>
           <li><a href="#como-trabalho">Como trabalho</a></li>
@@ -207,5 +217,30 @@
       </p>
     </div>
   </footer>
+
+  <script>
+    // Menu sanduíche (celular). Sem JavaScript, o menu aparece aberto normalmente.
+    (function () {
+      var botao = document.querySelector('.menu-botao');
+      var menu = document.getElementById('menu-principal');
+      if (!botao || !menu) return;
+
+      function alternar(abrir) {
+        botao.setAttribute('aria-expanded', abrir);
+        botao.setAttribute('aria-label', abrir ? 'Fechar menu' : 'Abrir menu');
+        menu.classList.toggle('aberto', abrir);
+      }
+
+      botao.addEventListener('click', function () {
+        alternar(botao.getAttribute('aria-expanded') !== 'true');
+      });
+      menu.addEventListener('click', function (e) {
+        if (e.target.closest('a')) alternar(false);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && menu.classList.contains('aberto')) { alternar(false); botao.focus(); }
+      });
+    })();
+  </script>
 </body>
 </html>
