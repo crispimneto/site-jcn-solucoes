@@ -1,0 +1,26 @@
+// Cloudflare Workers com Static Assets — site estático, sem código de Worker.
+// O deploy é feito pela Cloudflare (Workers Builds) a cada push no GitHub.
+{
+  "name": "jcn-solucoes",
+  "compatibility_date": "2026-12-01",
+
+  "assets": {
+    // Publica a raiz do repositório; o que não deve ir para o site está no .assetsignore
+    "directory": "./",
+    // Endereço inexistente mostra o 404.html (com status 404)
+    "not_found_handling": "404-page",
+    // /index.html vira /, sem barra duplicada
+    "html_handling": "auto-trailing-slash"
+  },
+
+  // Domínio próprio: só ative depois que jcnsolucoes.com.br estiver ativo como
+  // zona nesta conta da Cloudflare (antes disso o deploy falha). Basta tirar os //:
+  // "routes": [
+  //   { "pattern": "jcnsolucoes.com.br", "custom_domain": true },
+  //   { "pattern": "www.jcnsolucoes.com.br", "custom_domain": true }
+  // ],
+
+  // Sem endereço *.workers.dev público quando o domínio próprio estiver no ar:
+  // troque para false junto com as "routes" acima.
+  "workers_dev": true
+}

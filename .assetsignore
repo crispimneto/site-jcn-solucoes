@@ -1,0 +1,9 @@
+# Arquivos do repositório que NÃO são publicados no site (sintaxe do .gitignore)
+.git
+.gitignore
+.gitattributes
+.wrangler
+node_modules
+wrangler.jsonc
+BRAND.md
+README.md
