@@ -22,6 +22,9 @@ cada push na `main` publica o site. Não há etapa de build nem código de Worke
 Na Cloudflare (Workers e Pages → Criar → Importar repositório): comando de build **vazio**,
 comando de deploy `npx wrangler deploy`, pasta raiz `/`.
 
+Como atualiza: o push na `main` avisa a Cloudflare (webhook do GitHub), que roda o deploy
+em 1–2 minutos. Acompanhe em Workers e Pages → jcn-solucoes → Deployments.
+
 Domínio: `jcnsolucoes.com.br` e `www.jcnsolucoes.com.br` ligados ao Worker como domínios
 personalizados (`routes` no `wrangler.jsonc`). O endereço `*.workers.dev` e as URLs de
 pré-visualização estão desligados (`workers_dev` e `preview_urls` em `false`).
