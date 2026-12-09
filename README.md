@@ -22,7 +22,9 @@ cada push na `main` publica o site. Não há etapa de build nem código de Worke
 Na Cloudflare (Workers e Pages → Criar → Importar repositório): comando de build **vazio**,
 comando de deploy `npx wrangler deploy`, pasta raiz `/`.
 
-Domínio: quando `jcnsolucoes.com.br` estiver ativo na conta da Cloudflare, descomentar
-`routes` no `wrangler.jsonc` e trocar `workers_dev` para `false`.
+Domínio: `jcnsolucoes.com.br` e `www.jcnsolucoes.com.br` ligados ao Worker como domínios
+personalizados (`routes` no `wrangler.jsonc`). O endereço `*.workers.dev` e as URLs de
+pré-visualização estão desligados (`workers_dev` e `preview_urls` em `false`).
+Na Cloudflare: SSL/TLS → Certificados de borda → "Sempre usar HTTPS" ligado.
 
 Não há arquivo `CNAME` (era do GitHub Pages; aqui não se usa).

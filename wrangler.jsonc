@@ -13,14 +13,15 @@
     "html_handling": "auto-trailing-slash"
   },
 
-  // Domínio próprio: só ative depois que jcnsolucoes.com.br estiver ativo como
-  // zona nesta conta da Cloudflare (antes disso o deploy falha). Basta tirar os //:
-  // "routes": [
-  //   { "pattern": "jcnsolucoes.com.br", "custom_domain": true },
-  //   { "pattern": "www.jcnsolucoes.com.br", "custom_domain": true }
-  // ],
+  // Domínio próprio (zona jcnsolucoes.com.br ativa nesta conta da Cloudflare).
+  // A Cloudflare cria sozinha o DNS e o certificado de cada endereço.
+  "routes": [
+    { "pattern": "jcnsolucoes.com.br", "custom_domain": true },
+    { "pattern": "www.jcnsolucoes.com.br", "custom_domain": true }
+  ],
 
-  // Sem endereço *.workers.dev público quando o domínio próprio estiver no ar:
-  // troque para false junto com as "routes" acima.
-  "workers_dev": true
+  // Sem endereço *.workers.dev público nem URLs de pré-visualização por versão:
+  // o site só responde no domínio próprio.
+  "workers_dev": false,
+  "preview_urls": false
 }
