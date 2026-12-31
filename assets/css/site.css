@@ -144,6 +144,35 @@ section[id] { scroll-margin-top: var(--altura-topo); }
 .menu a[aria-current] { color: var(--azul-texto); border-bottom-color: var(--azul-claro); }
 .topo :focus-visible { outline-color: var(--azul-claro); }
 
+/* Ícones de Instagram, WhatsApp e e-mail, depois do menu */
+.menu { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .1rem 1.25rem; }
+.menu .redes { gap: .15rem; }
+.menu .redes a {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  transition: background-color .15s, color .15s;
+}
+.menu .redes a:hover { background: rgba(255, 255, 255, .1); }
+
+.redes svg,
+.rodape__insta svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.redes .cheio,
+.rodape__insta .cheio,
+.contato__icone--insta .cheio { fill: currentColor; stroke: none; }
+
 /* Botão sanduíche: só no celular e só com JavaScript ligado */
 .menu-botao { display: none; }
 
@@ -204,6 +233,23 @@ section[id] { scroll-margin-top: var(--altura-topo); }
   }
   html.js .menu a:hover { background: rgba(255, 255, 255, .05); }
   html.js .menu a[aria-current] { box-shadow: inset 4px 0 0 var(--azul-claro); }
+
+  /* Ícones lado a lado, no fim do menu aberto */
+  html.js .menu .redes {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: .5rem;
+    padding: .75rem 1.25rem 1rem;
+    border-top: 1px solid rgba(255, 255, 255, .08);
+  }
+  html.js .menu .redes li { border: 0; }
+  html.js .menu .redes a {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: rgba(255, 255, 255, .08);
+  }
 }
 
 /* ---------- botões ---------- */
@@ -682,7 +728,7 @@ section[id] { scroll-margin-top: var(--altura-topo); }
   list-style: none;
 }
 
-@media (min-width: 48rem) { .contatos { grid-template-columns: repeat(2, 1fr); max-width: 48rem; } }
+@media (min-width: 60rem) { .contatos { grid-template-columns: repeat(3, 1fr); } }
 
 .contato {
   display: flex;
@@ -699,6 +745,12 @@ section[id] { scroll-margin-top: var(--altura-topo); }
   stroke: var(--branco);
 }
 .contato__icone--zap .fone { fill: var(--branco); stroke: none; }
+
+.contato__icone--insta {
+  color: var(--branco);
+  background: linear-gradient(45deg, #F58529, #DD2A7B 50%, #8134AF);
+  stroke: var(--branco);
+}
 
 .contato__tipo {
   font-size: .85rem;
@@ -748,6 +800,19 @@ section[id] { scroll-margin-top: var(--altura-topo); }
 .rodape__logo { height: 32px; width: auto; margin: 6px; }
 
 .rodape__texto { font-size: .9rem; margin: 0; }
+
+.rodape__insta {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .35rem 0;
+  font-size: .95rem;
+  font-weight: 500;
+  color: #E2E8F0;
+  text-decoration: none;
+}
+.rodape__insta:hover { color: var(--azul-texto); }
+.rodape :focus-visible { outline-color: var(--azul-claro); }
 
 @media (min-width: 40rem) {
   .rodape__linha { flex-direction: row; justify-content: space-between; text-align: right; }
