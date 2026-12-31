@@ -608,7 +608,6 @@ section[id] { scroll-margin-top: var(--altura-topo); }
 }
 
 @media (min-width: 40rem) { .projetos { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 64rem) { .projetos { grid-template-columns: repeat(3, 1fr); } }
 
 .projeto {
   display: flex;
