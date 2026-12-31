@@ -63,7 +63,7 @@
           <a href="/portfolio/">Portfólio</a> <span aria-hidden="true">›</span> <span aria-current="page">Home Lab Raspberry Pi</span>
         </nav>
         <h1 id="titulo-pagina" class="titulo-marca">Home Lab</h1>
-        <p class="abertura__texto"><span class="marcador">Pendente: frase de resumo do projeto</span></p>
+        <p class="abertura__texto">Um servidor caseiro que monitora a energia solar da casa e hospeda aplicativos próprios, com backup automático e acesso seguro.</p>
       </div>
     </section>
 
@@ -71,12 +71,23 @@
       <div class="container sobre">
         <div>
           <h2 id="titulo-projeto" class="titulo-marca titulo-secao">O projeto</h2>
-          <p><span class="marcador">Pendente: o que é, qual problema resolve e o que roda nele</span></p>
+          <p>Começou em julho de 2026, da vontade de acompanhar a geração e o consumo da energia solar. Hoje também hospeda sistemas usados no dia a dia, tudo num Raspberry Pi 3 com 1 GB de memória.</p>
+          <p><strong>Destaque:</strong> o sensor de energia marcava 3,5% a menos que o medidor da concessionária. A diferença foi investigada com anotações diárias e análise de vídeo, corrigida por software e validada com 4 contas de luz.</p>
+          <h3 class="recursos__titulo">O que faz</h3>
+          <ul class="recursos">
+            <li><strong>Energia solar:</strong> consumo, injeção e saldo, com medições a cada minuto.</li>
+            <li><strong>Alertas:</strong> aviso no celular quando a tensão sobe demais.</li>
+            <li><strong>Saúde do servidor:</strong> temperatura, memória, disco e internet, verificados a cada 10 minutos.</li>
+            <li><strong>Painel próprio:</strong> a situação de tudo em verde, amarelo e vermelho, também no celular.</li>
+            <li><strong>Backup:</strong> 7 rotinas diárias, com cópia local e na nuvem.</li>
+            <li><strong>Rede:</strong> bloqueio de anúncios na casa toda.</li>
+            <li><strong>Acesso externo:</strong> por conexão criptografada, sem abrir portas no roteador.</li>
+          </ul>
         </div>
         <ul class="fatos">
           <li><span class="fatos__rotulo">Tipo</span> Infraestrutura de T.I.</li>
           <li><span class="fatos__rotulo">Equipamento</span> Raspberry Pi</li>
-          <li><span class="fatos__rotulo">Tecnologias</span> <span class="marcador">Pendente</span></li>
+          <li><span class="fatos__rotulo">Tecnologias</span> Debian, Docker, Python (Flask), Bash, InfluxDB, Grafana, Pi-hole, Tailscale, Cloudflare</li>
         </ul>
       </div>
     </section>
@@ -84,15 +95,31 @@
     <section class="secao secao--clara" aria-labelledby="titulo-imagens">
       <div class="container">
         <h2 id="titulo-imagens" class="titulo-marca titulo-secao">Imagens</h2>
-        <!-- Prints em /assets/portfolio/home-lab/. Para cada imagem:
-        <figure class="galeria__item">
-          <a href="/assets/portfolio/home-lab/01.jpg" target="_blank" rel="noopener"><img src="/assets/portfolio/home-lab/01.jpg" alt="Descrição do que aparece na tela" width="1600" height="1000" loading="lazy"></a>
-          <figcaption>Legenda curta</figcaption>
-        </figure> -->
         <div class="galeria">
-          <figure class="galeria__item galeria__item--pendente"><span class="marcador">Pendente: print 1</span></figure>
-          <figure class="galeria__item galeria__item--pendente"><span class="marcador">Pendente: print 2</span></figure>
-          <figure class="galeria__item galeria__item--pendente"><span class="marcador">Pendente: print 3</span></figure>
+          <figure class="galeria__item">
+            <a href="/assets/portfolio/home-lab/01.png" target="_blank" rel="noopener"><img src="/assets/portfolio/home-lab/01.png" alt="Tela inicial do painel do Home Lab, com todos os serviços em verde (abre a imagem ampliada)" width="1320" height="825" loading="lazy"></a>
+            <figcaption>Início do painel: a situação do servidor, da energia, da rede e dos serviços</figcaption>
+          </figure>
+          <figure class="galeria__item">
+            <a href="/assets/portfolio/home-lab/02.png" target="_blank" rel="noopener"><img src="/assets/portfolio/home-lab/02.png" alt="Página de energia do painel, com tensão, corrente, consumo e injeção na rede (abre a imagem ampliada)" width="1420" height="765" loading="lazy"></a>
+            <figcaption>Energia: medições do momento, saldo do dia e acumulado</figcaption>
+          </figure>
+          <figure class="galeria__item">
+            <a href="/assets/portfolio/home-lab/03.png" target="_blank" rel="noopener"><img src="/assets/portfolio/home-lab/03.png" alt="Gráficos do medidor de energia no Grafana (abre a imagem ampliada)" width="1850" height="620" loading="lazy"></a>
+            <figcaption>Medidor no Grafana: tensão, corrente e potência nas últimas 24 horas</figcaption>
+          </figure>
+          <figure class="galeria__item">
+            <a href="/assets/portfolio/home-lab/04.png" target="_blank" rel="noopener"><img src="/assets/portfolio/home-lab/04.png" alt="Gráficos da saúde do Raspberry Pi no Grafana (abre a imagem ampliada)" width="1843" height="726" loading="lazy"></a>
+            <figcaption>PIDoctor: temperatura, processador, memória e rede do servidor</figcaption>
+          </figure>
+          <figure class="galeria__item">
+            <a href="/assets/portfolio/home-lab/05.png" target="_blank" rel="noopener"><img src="/assets/portfolio/home-lab/05.png" alt="Tabela das cópias de backup guardadas por tipo (abre a imagem ampliada)" width="1270" height="390" loading="lazy"></a>
+            <figcaption>Backups: cópias diárias, semanais e mensais, no servidor e na nuvem</figcaption>
+          </figure>
+          <figure class="galeria__item">
+            <a href="/assets/portfolio/home-lab/06.png" target="_blank" rel="noopener"><img src="/assets/portfolio/home-lab/06.png" alt="Painel do Pi-hole com o total de consultas e de bloqueios (abre a imagem ampliada)" width="1250" height="720" loading="lazy"></a>
+            <figcaption>Pi-hole: quase metade das consultas da rede bloqueadas</figcaption>
+          </figure>
         </div>
 
         <div class="botoes">

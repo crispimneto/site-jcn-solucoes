@@ -630,6 +630,7 @@ section[id] { scroll-margin-top: var(--altura-topo); }
 
 .projeto__imagem {
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 10;
   object-fit: cover;
   object-position: top;
@@ -685,6 +686,21 @@ section[id] { scroll-margin-top: var(--altura-topo); }
   color: var(--azul-jcn);
 }
 .projeto__mais::after { content: " →"; }
+
+/* Lista "O que faz" na página do projeto */
+.recursos__titulo {
+  margin: 2rem 0 .75rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--azul-profundo);
+}
+.recursos {
+  max-width: 38rem;
+  margin: 0;
+  padding-left: 1.2rem;
+}
+.recursos li { margin-bottom: .5rem; }
+.recursos li::marker { color: var(--turquesa); }
 
 /* Galeria de prints na página do projeto */
 .galeria {

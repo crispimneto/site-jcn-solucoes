@@ -63,7 +63,7 @@
           <a href="/portfolio/">Portfólio</a> <span aria-hidden="true">›</span> <span aria-current="page">PI Auto 360</span>
         </nav>
         <h1 id="titulo-pagina" class="titulo-marca">PI Auto 360</h1>
-        <p class="abertura__texto"><span class="marcador">Pendente: frase de resumo do projeto</span></p>
+        <p class="abertura__texto">Aplicativo web para controlar abastecimentos, manutenções e despesas de carros e motos.</p>
       </div>
     </section>
 
@@ -71,12 +71,21 @@
       <div class="container sobre">
         <div>
           <h2 id="titulo-projeto" class="titulo-marca titulo-secao">O projeto</h2>
-          <p><span class="marcador">Pendente: o que é, para quem é e qual problema resolve</span></p>
+          <p>Nasceu para substituir um aplicativo que ficou sem suporte, sem perder o histórico. Está em uso real, com dados desde 2014 e mais de 700 lançamentos. Funciona no celular e no notebook e roda num Raspberry Pi com apenas 1 GB de memória.</p>
+          <h3 class="recursos__titulo">O que faz</h3>
+          <ul class="recursos">
+            <li><strong>Lançamentos:</strong> abastecimentos, manutenções e despesas como seguro, IPVA e multas, com compras no cartão divididas em parcelas.</li>
+            <li><strong>Conferência automática:</strong> avisa quando litros, hodômetro ou rendimento parecem errados.</li>
+            <li><strong>Relatórios:</strong> consumo em km/L, custo por km, onde o dinheiro foi gasto e evolução do preço do litro, com opção de salvar em PDF.</li>
+            <li><strong>Veículos:</strong> ficha completa, com valores de compra e venda.</li>
+            <li><strong>Perfis de acesso:</strong> administrador, usuário e consulta. Cada pessoa vê só os seus veículos.</li>
+            <li><strong>Segurança:</strong> acesso pela internet com código por e-mail, registro de alterações e backup diário automático.</li>
+          </ul>
         </div>
         <ul class="fatos">
           <li><span class="fatos__rotulo">Tipo</span> Sistema sob medida</li>
           <li><span class="fatos__rotulo">Área</span> Controle de veículos</li>
-          <li><span class="fatos__rotulo">Tecnologias</span> <span class="marcador">Pendente</span></li>
+          <li><span class="fatos__rotulo">Tecnologias</span> Python (Flask), SQLite, HTML, CSS, JavaScript, Docker, Cloudflare</li>
         </ul>
       </div>
     </section>
@@ -84,15 +93,31 @@
     <section class="secao secao--clara" aria-labelledby="titulo-imagens">
       <div class="container">
         <h2 id="titulo-imagens" class="titulo-marca titulo-secao">Imagens</h2>
-        <!-- Prints em /assets/portfolio/pi-auto-360/. Para cada imagem:
-        <figure class="galeria__item">
-          <a href="/assets/portfolio/pi-auto-360/01.jpg" target="_blank" rel="noopener"><img src="/assets/portfolio/pi-auto-360/01.jpg" alt="Descrição do que aparece na tela" width="1600" height="1000" loading="lazy"></a>
-          <figcaption>Legenda curta</figcaption>
-        </figure> -->
         <div class="galeria">
-          <figure class="galeria__item galeria__item--pendente"><span class="marcador">Pendente: print 1</span></figure>
-          <figure class="galeria__item galeria__item--pendente"><span class="marcador">Pendente: print 2</span></figure>
-          <figure class="galeria__item galeria__item--pendente"><span class="marcador">Pendente: print 3</span></figure>
+          <figure class="galeria__item">
+            <a href="/assets/portfolio/pi-auto-360/01.png" target="_blank" rel="noopener"><img src="/assets/portfolio/pi-auto-360/01.png" alt="Tela Visão geral do PI Auto 360, com consumo médio e gastos (abre a imagem ampliada)" width="1908" height="645" loading="lazy"></a>
+            <figcaption>Visão geral: consumo, resumo e gastos por tipo</figcaption>
+          </figure>
+          <figure class="galeria__item">
+            <a href="/assets/portfolio/pi-auto-360/02.png" target="_blank" rel="noopener"><img src="/assets/portfolio/pi-auto-360/02.png" alt="Relatório de gastos por tipo, com abastecimentos, manutenções e despesas (abre a imagem ampliada)" width="1846" height="725" loading="lazy"></a>
+            <figcaption>Relatório de gastos, com o resumo do período</figcaption>
+          </figure>
+          <figure class="galeria__item">
+            <a href="/assets/portfolio/pi-auto-360/03.png" target="_blank" rel="noopener"><img src="/assets/portfolio/pi-auto-360/03.png" alt="Gráfico de barras do consumo em km/L por tanque cheio (abre a imagem ampliada)" width="1843" height="767" loading="lazy"></a>
+            <figcaption>Desempenho: consumo em km/L a cada tanque cheio</figcaption>
+          </figure>
+          <figure class="galeria__item">
+            <a href="/assets/portfolio/pi-auto-360/04.png" target="_blank" rel="noopener"><img src="/assets/portfolio/pi-auto-360/04.png" alt="Relatório de gastos por categoria (abre a imagem ampliada)" width="1850" height="727" loading="lazy"></a>
+            <figcaption>Onde gasto: manutenções e despesas por categoria</figcaption>
+          </figure>
+          <figure class="galeria__item">
+            <a href="/assets/portfolio/pi-auto-360/05.png" target="_blank" rel="noopener"><img src="/assets/portfolio/pi-auto-360/05.png" alt="Gráfico de linha do preço médio do litro de gasolina por ano (abre a imagem ampliada)" width="1678" height="772" loading="lazy"></a>
+            <figcaption>Evolução do preço do litro ao longo dos anos</figcaption>
+          </figure>
+          <figure class="galeria__item">
+            <a href="/assets/portfolio/pi-auto-360/06.png" target="_blank" rel="noopener"><img src="/assets/portfolio/pi-auto-360/06.png" alt="Formulário de cadastro de um novo veículo (abre a imagem ampliada)" width="1838" height="840" loading="lazy"></a>
+            <figcaption>Cadastro de veículo</figcaption>
+          </figure>
         </div>
 
         <div class="botoes">
