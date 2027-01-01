@@ -9,7 +9,7 @@
   var inicioY = null;
 
   var janela = document.createElement('dialog');
-  janela.className = 'visor';
+  janela.className = links.length > 1 ? 'visor' : 'visor visor--unica';
   janela.setAttribute('aria-label', 'Imagem ampliada');
   janela.innerHTML =
     '<div class="visor__palco"><img class="visor__imagem" alt=""></div>' +
