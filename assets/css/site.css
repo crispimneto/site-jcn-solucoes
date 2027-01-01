@@ -983,8 +983,10 @@ html:not(.js) .salvar-pdf { display: none; }
 /* Justificado só em tela larga e na impressão: no celular abriria buracos entre as palavras */
 @media print, (min-width: 40rem) {
   .documento > p, .documento li { text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
-  .documento a { -webkit-hyphens: none; hyphens: none; }
-  .documento > [id="19-contato"] + p { text-align: left; } /* linha de contatos: esticava demais */
+  .documento p a, .documento li a { -webkit-hyphens: none; hyphens: none; white-space: nowrap; }
+  /* Linhas com endereço comprido esticavam demais: contatos (Termos) e abertura (Política) */
+  .documento > [id="19-contato"] + p { text-align: left; }
+  .documento > p:first-child:has(+ p) { text-align: left; }
 }
 .documento > * { max-width: 48rem; }
 
@@ -1046,11 +1048,13 @@ html:not(.js) .salvar-pdf { display: none; }
 }
 
 @media print {
-  @page { margin: 2cm; }
+  @page { size: A4; margin: 2cm; }
   .topo, .rodape, .pular, .botoes, .documento__outro { display: none; }
   body { display: block; min-height: 0; font-size: 10.5pt; line-height: 1.45; color: #000; }
   .abertura { padding: 0 0 1rem; color: #000; background: none; }
   .abertura h1, .abertura .abertura__texto { color: #000; }
+  .abertura h1 { margin-bottom: .4rem; font-size: 17pt; } /* título em uma linha só no papel */
+  .abertura .abertura__texto { margin-top: 0; font-size: 11pt; }
   .secao { padding-block: 0; }
   .container { width: auto; max-width: none; padding-inline: 0; margin: 0; }
   .documento > * { max-width: none; }
