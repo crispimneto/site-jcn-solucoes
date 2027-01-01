@@ -1048,9 +1048,9 @@ html:not(.js) .salvar-pdf { display: none; }
 }
 
 @media print {
-  @page { size: A4; margin: 2cm; }
+  @page { size: A4; margin: 1.8cm 2cm; }
   .topo, .rodape, .pular, .botoes, .documento__outro { display: none; }
-  body { display: block; min-height: 0; font-size: 10.5pt; line-height: 1.45; color: #000; }
+  body { display: block; min-height: 0; font-size: 10.5pt; line-height: 1.4; color: #000; }
   .abertura { padding: 0 0 1rem; color: #000; background: none; }
   .abertura h1, .abertura .abertura__texto { color: #000; }
   .abertura h1 { margin-bottom: .4rem; font-size: 17pt; } /* título em uma linha só no papel */
@@ -1058,11 +1058,15 @@ html:not(.js) .salvar-pdf { display: none; }
   .secao { padding-block: 0; }
   .container { width: auto; max-width: none; padding-inline: 0; margin: 0; }
   .documento > * { max-width: none; }
-  .documento h2 { margin-top: 1.5rem; font-size: 14pt; }
-  .documento h3 { font-size: 12pt; }
+  .documento h2 { margin: 1.15rem 0 .5rem; font-size: 14pt; }
+  .documento h3 { margin: .9rem 0 .4rem; font-size: 12pt; }
   .documento h2, .documento h3 { break-after: avoid; }
   .documento tr, .documento li { break-inside: avoid; }
-  .documento p { orphans: 3; widows: 3; }
-  .documento table { font-size: 10pt; }
+  /* Parágrafo inteiro na mesma folha: nunca sobra uma linha sozinha */
+  .documento p { margin-bottom: .7rem; break-inside: avoid; }
+  .documento ul, .documento ol { margin-bottom: .7rem; }
+  .documento li { margin-bottom: .3rem; }
+  .documento table { margin: .8rem 0 1rem; font-size: 10pt; }
+  .documento th, .documento td { padding: .4rem .7rem; }
   .documento a { color: #000; }
 }
