@@ -523,6 +523,14 @@ section[id] { scroll-margin-top: var(--altura-topo); }
   .sobre { grid-template-columns: 3fr 2fr; gap: 4rem; }
 }
 
+.perfil { display: grid; gap: 1.5rem; }
+.perfil__foto {
+  width: 100%;
+  max-width: 20rem;
+  height: auto;
+  border-radius: var(--raio);
+}
+
 .fatos {
   margin: 0;
   padding: 1.5rem;
@@ -547,6 +555,30 @@ section[id] { scroll-margin-top: var(--altura-topo); }
   text-transform: uppercase;
   color: var(--texto-suave);
 }
+
+/* Trajetória, formação e textos curtos lado a lado */
+.duas-colunas {
+  display: grid;
+  gap: 2.5rem;
+}
+@media (min-width: 48rem) { .duas-colunas { grid-template-columns: repeat(2, 1fr); gap: 2.5rem 4rem; } }
+
+.duas-colunas--textos { margin-top: 2rem; }
+.duas-colunas--textos h3 {
+  margin-bottom: .5rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--azul-profundo);
+}
+
+.linha-tempo {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.linha-tempo li { padding-block: .75rem; }
+.linha-tempo li + li { border-top: 1px solid var(--borda); }
+.linha-tempo strong { display: block; color: var(--azul-profundo); }
 
 /* ---------- Parceiros ---------- */
 
@@ -733,6 +765,84 @@ section[id] { scroll-margin-top: var(--altura-topo); }
   border-style: dashed;
 }
 
+/* Imagem ampliada, com setas (assets/js/galeria.js) */
+.visor-aberto { overflow: hidden; }
+
+.visor {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--branco);
+  background: var(--grafite);
+}
+.visor[open] { display: flex; flex-direction: column; }
+.visor::backdrop { background: transparent; }
+
+.visor__palco {
+  display: grid;
+  flex: 1;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  min-height: 0;
+  padding: 4.25rem 5rem 1rem;
+}
+.visor__imagem {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 6px;
+  background: var(--branco);
+}
+.visor__legenda {
+  margin: 0;
+  padding: .5rem 1rem 1.5rem;
+  text-align: center;
+}
+.visor__conta { margin-left: .5rem; color: var(--azul-texto); white-space: nowrap; }
+
+.visor__botao {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  color: var(--branco);
+  background: var(--azul-profundo);
+  border: 1px solid var(--azul-claro);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.visor__botao:hover { background: var(--azul-jcn); }
+.visor__botao:focus-visible { outline: 3px solid var(--azul-claro); outline-offset: 2px; }
+.visor__botao svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.visor__botao--anterior { left: 1rem; top: calc(50% - 1.5rem); }
+.visor__botao--proxima { right: 1rem; top: calc(50% - 1.5rem); }
+.visor__botao--fechar { right: 1rem; top: .75rem; }
+
+/* Celular: imagem na largura toda e setas embaixo */
+@media (max-width: 48rem) {
+  .visor__palco { padding: 4.25rem .5rem 1rem; }
+  .visor__legenda { padding-bottom: 5.5rem; }
+  .visor__botao--anterior, .visor__botao--proxima { top: auto; bottom: 1.25rem; }
+  .visor__botao--anterior { left: calc(50% - 3.75rem); }
+  .visor__botao--proxima { right: calc(50% - 3.75rem); }
+}
+
 /* ---------- Contato ---------- */
 
 .contatos {
@@ -815,6 +925,7 @@ section[id] { scroll-margin-top: var(--altura-topo); }
 .rodape__logo { height: 32px; width: auto; margin: 6px; }
 
 .rodape__texto { font-size: .9rem; margin: 0; }
+.rodape__cnpj { white-space: nowrap; }
 
 .rodape__insta {
   display: inline-flex;
