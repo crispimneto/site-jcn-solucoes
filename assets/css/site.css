@@ -974,7 +974,18 @@ section[id] { scroll-margin-top: var(--altura-topo); }
 
 /* no-contextual: a Inter trocaria o "x" de 5x2 por "×", até nos endereços */
 .documento, .documento__outro, .rodape__legal { font-variant-ligatures: no-contextual; }
+/* Botão "Salvar em PDF": sem JavaScript ele não funciona, então não aparece */
+.salvar-pdf .botao { font-family: inherit; cursor: pointer; }
+html:not(.js) .salvar-pdf { display: none; }
+
 .documento { overflow-wrap: break-word; }
+
+/* Justificado só em tela larga e na impressão: no celular abriria buracos entre as palavras */
+@media print, (min-width: 40rem) {
+  .documento > p, .documento li { text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
+  .documento a { -webkit-hyphens: none; hyphens: none; }
+  .documento > [id="19-contato"] + p { text-align: left; } /* linha de contatos: esticava demais */
+}
 .documento > * { max-width: 48rem; }
 
 .documento h2, .documento h3 {
