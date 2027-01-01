@@ -1068,5 +1068,7 @@ html:not(.js) .salvar-pdf { display: none; }
   .documento li { margin-bottom: .3rem; }
   .documento table { margin: .8rem 0 1rem; font-size: 10pt; }
   .documento th, .documento td { padding: .4rem .7rem; }
+  /* Política, seção 7: começa em folha nova; o Firefox separava o título da tabela */
+  .documento > [id="7-por-quanto-tempo-guardamos"] { break-before: page; }
   .documento a { color: #000; }
 }
